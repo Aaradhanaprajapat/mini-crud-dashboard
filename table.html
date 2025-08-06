@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+</head>
+<body class="container-fluid">
+    <div class="d-flex justify-items-center align-items-center mt-4">
+        <table class="table table-hover table-bordered border border-4 text-center" id="details">
+            <thead class="table-primary">
+                <tr>
+                    <th>Username</th>
+                    <th>Password</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3">
+                        <button onclick="clearallusers()" id="btn" class="btn btn-dark w-100"> Clear all Data</button>
+                    </td>
+                </tr>
+            </tfoot>
+
+        </table>
+    </div>
+
+    <script>
+        window.onload = function(){
+            rendertable();
+        }
+        function rendertable(){
+            let users = JSON.parse(localStorage.getItem('users')) || [];
+            let tablebody = document.querySelector('tbody');
+            tablebody.innerHTML = '';
+            users.forEach(function(user,index){
+                let row = document.createElement('tr');
+                let usercell = document.createElement('td');
+                let passcell = document.createElement('td');
+                let actioncell = document.createElement('td');
+                usercell.textContent = user.username;
+                passcell.textContent = user.password;
+                usercell.className = 'align-content-center';
+                passcell.className = 'align-content-center';
+                let editbutton = document.createElement('button');
+                editbutton.textContent = 'Edit';
+                editbutton.className = 'btn btn-outline-dark col-md-3 col-9 m-1 ';
+                editbutton.addEventListener('click',function(e){
+                    editdata(index);
+                });
+
+                let deletebutton = document.createElement('button');
+                deletebutton.textContent = 'Delete';
+                deletebutton.className = 'btn btn-outline-danger col-md-3 col-9 m-2';
+                deletebutton.addEventListener('click',function(e){
+                    deletedata(index);
+                });
+                actioncell.className = '';
+                actioncell.appendChild(editbutton);
+                actioncell.appendChild(deletebutton);
+
+                row.appendChild(usercell);
+                row.appendChild(passcell);
+                row.appendChild(actioncell);
+                tablebody.appendChild(row);
+            });
+        }
+       
+        function deletedata(index){
+            let users = JSON.parse(localStorage.getItem('users')) || [];
+            if(confirm("Are you sure you want to delete this data")){
+                users.splice(index,1);
+                localStorage.setItem('users',JSON.stringify(users));
+                rendertable();
+            }
+        }
+        
+        function editdata(index){
+            if(confirm("Are you want to update data")){
+                localStorage.setItem('editindex',index);
+                window.location.href = './loginpage.html';
+            }
+        }
+
+        function clearallusers(){
+           if(confirm("Are you sure you want to delete all the data")){
+                localStorage.clear('users');
+                rendertable();
+           }
+        }
+    </script>
+</body>
+</html>
